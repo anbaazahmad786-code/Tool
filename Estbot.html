@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="Intelligent Customer Helper Tool — Ask questions, get instant answers. Smart search, responsive design, and monetization ready with Google AdSense.">
+    <meta name="keywords" content="customer support, AI helper, FAQ tool, dynamic answers, self-service, AdSense ready">
+    <meta name="author" content="Customer Helper">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://www.yourdomain.com/helper-tool">
+    <title>Smart Customer Helper | Ask & Get Answers Instantly</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, 'Segoe UI', 'Roboto', 'Helvetica Neue', sans-serif;
+            background: linear-gradient(145deg, #f3f6fc 0%, #eef2f8 100%);
+            color: #1a2634;
+            line-height: 1.5;
+            padding: 20px;
+        }
+
+        /* main container */
+        .app-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+        }
+
+        /* top header + seo */
+        .header {
+            text-align: center;
+            background: #ffffffdd;
+            backdrop-filter: blur(4px);
+            border-radius: 48px;
+            padding: 28px 20px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.03);
+            border: 1px solid rgba(255,255,255,0.6);
+        }
+        h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #1F4E8C, #2A6F9C);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: -0.3px;
+        }
+        .tagline {
+            color: #2c3e66;
+            margin-top: 8px;
+            font-weight: 500;
+        }
+
+        /* two column layout: main content + ads sidebar */
+        .two-columns {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 28px;
+        }
+
+        /* main chat/helper area */
+        .helper-main {
+            flex: 2.5;
+            min-width: 260px;
+            background: white;
+            border-radius: 36px;
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.1);
+            overflow: hidden;
+            transition: all 0.2s;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        /* right sidebar ads (two designated spaces) */
+        .ads-sidebar {
+            flex: 1;
+            min-width: 260px;
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+        }
+        .ad-space {
+            background: #ffffffcc;
+            backdrop-filter: blur(8px);
+            border-radius: 28px;
+            border: 1px solid rgba(0,0,0,0.08);
+            overflow: hidden;
+            transition: all 0.2s ease;
+            box-shadow: 0 8px 18px rgba(0,0,0,0.05);
+        }
+        .ad-label {
+            background: #f0f2f5;
+            padding: 8px 16px;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #5a6e85;
+            font-weight: 600;
+            border-bottom: 1px solid #e2e8f0;
+            text-align: center;
+        }
+        .ad-content {
+            padding: 20px 16px;
+            min-height: 220px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: #fafcff;
+        }
+        .ad-placeholder-text {
+            color: #96a7bc;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+        .google-ad-inside {
+            width: 100%;
+            text-align: center;
+        }
+
+        /* Q&A interface */
+        .chat-panel {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+        .qa-header {
+            padding: 22px 26px 12px 26px;
+            background: white;
+            border-bottom: 2px solid #eef2ff;
+        }
+        .qa-header h2 {
+            font-size: 1.6rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .query-area {
+            padding: 20px 26px 16px;
+            background: white;
+        }
+        .input-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: center;
+        }
+        #questionInput {
+            flex: 4;
+            padding: 16px 20px;
+            font-size: 1rem;
+            border: 1.5px solid #e2edf7;
+            border-radius: 60px;
+            background: #fefefe;
+            transition: 0.2s;
+            font-family: inherit;
+            outline: none;
+        }
+        #questionInput:focus {
+            border-color: #2A6F9C;
+            box-shadow: 0 0 0 3px rgba(42,111,156,0.2);
+        }
+        .btn-ask {
+            flex: 1;
+            background: #1F4E8C;
+            color: white;
+            border: none;
+            padding: 16px 24px;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+            font-family: inherit;
+        }
+        .btn-ask:hover {
+            background: #0f3b6b;
+            transform: scale(0.98);
+        }
+        .suggestions {
+            margin-top: 14px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .suggestion-chip {
+            background: #eef3fc;
+            padding: 8px 16px;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.1s;
+            color: #1f4e8c;
+        }
+        .suggestion-chip:hover {
+            background: #d9e6f5;
+            transform: translateY(-2px);
+        }
+
+        /* answers history */
+        .answers-history {
+            padding: 8px 26px 26px 26px;
+            background: #fefefe;
+            max-height: 460px;
+            overflow-y: auto;
+            border-top: 1px solid #ecf3fa;
+        }
+        .answer-card {
+            background: #f8fafd;
+            border-radius: 28px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-left: 5px solid #2A6F9C;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+            transition: 0.1s;
+        }
+        .answer-question {
+            font-weight: 700;
+            color: #1e2f41;
+            margin-bottom: 10px;
+            font-size: 1rem;
+            display: flex;
+            gap: 8px;
+            align-items: baseline;
+        }
+        .answer-question span:first-child {
+            background: #e9f0f9;
+            padding: 2px 10px;
+            border-radius: 50px;
+            font-size: 0.7rem;
+            color: #1f4e8c;
+        }
+        .answer-text {
+            color: #2c3e4e;
+            line-height: 1.5;
+            font-size: 0.96rem;
+            margin-top: 8px;
+        }
+        .empty-state {
+            text-align: center;
+            color: #8899b0;
+            padding: 40px 20px;
+            font-style: italic;
+        }
+        .faq-note {
+            font-size: 0.75rem;
+            margin-top: 12px;
+            text-align: center;
+            color: #6c86a3;
+        }
+
+        /* footer for SEO + microdata */
+        .footer {
+            text-align: center;
+            padding: 24px 20px;
+            font-size: 0.8rem;
+            color: #4a627a;
+            border-top: 1px solid #cbdde9;
+            background: #ffffffaa;
+            border-radius: 40px;
+            margin-top: 12px;
+        }
+
+        @media (max-width: 780px) {
+            .two-columns {
+                flex-direction: column;
+            }
+            h1 { font-size: 1.8rem; }
+            .btn-ask { padding: 14px 20px; }
+            .answers-history { max-height: 380px; }
+        }
+
+        @media (max-width: 480px) {
+            body { padding: 12px; }
+            .query-area { padding: 14px; }
+            .answers-history { padding: 12px; }
+            .input-group { flex-direction: column; }
+            #questionInput { width: 100%; border-radius: 40px; }
+            .btn-ask { width: 100%; border-radius: 40px; }
+        }
+
+        /* scrollbar */
+        .answers-history::-webkit-scrollbar {
+            width: 6px;
+        }
+        .answers-history::-webkit-scrollbar-track {
+            background: #eef2f8;
+            border-radius: 10px;
+        }
+        .answers-history::-webkit-scrollbar-thumb {
+            background: #b9cfec;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+    <div class="header">
+        <h1>✨ Customer Helper Assistant</h1>
+        <p class="tagline">Ask any question — get instant, smart answers. 24/7 dynamic support.</p>
+        <div style="font-size: 0.85rem; margin-top: 10px;">⚡ Fast responses | 📚 Knowledge base | 🎯 AI-powered logic</div>
+    </div>
+
+    <div class="two-columns">
+        <!-- main interactive helper -->
+        <div class="helper-main">
+            <div class="chat-panel">
+                <div class="qa-header">
+                    <h2>💬 How can we help?</h2>
+                    <p style="color:#527a9b; font-size:0.9rem;">Ask about orders, refunds, technical issues, or general FAQs.</p>
+                </div>
+                <div class="query-area">
+                    <div class="input-group">
+                        <input type="text" id="questionInput" placeholder="e.g., How to reset my password? How do I return a product?" aria-label="Your question">
+                        <button class="btn-ask" id="askBtn">Get Answer →</button>
+                    </div>
+                    <div class="suggestions">
+                        <div class="suggestion-chip" data-question="How do I track my order?">📦 Track order</div>
+                        <div class="suggestion-chip" data-question="What is your refund policy?">🔄 Refund policy</div>
+                        <div class="suggestion-chip" data-question="How to contact customer support?">📞 Contact support</div>
+                        <div class="suggestion-chip" data-question="Can I change my shipping address?">🏠 Change address</div>
+                    </div>
+                </div>
+                <div class="answers-history" id="answersHistory">
+                    <div class="empty-state">🤖 Ask a question above — I'll provide a clear, helpful answer based on our knowledge base.</div>
+                </div>
+                <div class="faq-note">
+                    💡 Intelligent Q&A | Dynamic keyword matching + fallback responses
+                </div>
+            </div>
+        </div>
+
+        <!-- AdSense + Ad spaces (two designated areas for monetization) -->
+        <div class="ads-sidebar">
+            <!-- Ad Space 1: Top / Leaderboard style -->
+            <div class="ad-space">
+                <div class="ad-label">Advertisement • Sponsored</div>
+                <div class="ad-content" id="adSlot1">
+                    <!-- Google AdSense code will be inserted here - replace data-ad-slot with your Ad Unit ID -->
+                    <div class="google-ad-inside" id="googleAdContainer1">
+                        <!-- Default placeholder - will be replaced by AdSense script when ID provided -->
+                        <div class="ad-placeholder-text">
+                            ⚡ Google AdSpace #1<br>
+                            <span style="font-size:0.7rem;">Insert your AdSense Unit ID below</span>
+                        </div>
+                    </div>
+                </div>
+                <div style="padding: 8px 16px 14px; text-align:center; font-size:0.7rem; border-top: 1px solid #eef2fa;">
+                    <label style="color:#2c6280;">AdSense Unit ID (optional):</label>
+                    <input type="text" id="adsenseUnit1" placeholder="ca-pub-xxxxxx/xxxxxxxx" style="width:90%; margin-top: 6px; padding: 6px; border-radius: 40px; border:1px solid #ccc; font-size:0.7rem;">
+                    <button id="applyAd1" style="margin-top:6px; background:#eef3fc; border:none; border-radius:25px; padding:4px 12px; cursor:pointer;">Apply & Load</button>
+                </div>
+            </div>
+
+            <!-- Ad Space 2: Medium rectangle / sidebar -->
+            <div class="ad-space">
+                <div class="ad-label">Promotions • Ad</div>
+                <div class="ad-content" id="adSlot2">
+                    <div class="google-ad-inside" id="googleAdContainer2">
+                        <div class="ad-placeholder-text">
+                            📢 Google AdSpace #2<br>
+                            <span style="font-size:0.7rem;">Place your AdSense code unit ID</span>
+                        </div>
+                    </div>
+                </div>
+                <div style="padding: 8px 16px 14px; text-align:center; font-size:0.7rem; border-top: 1px solid #eef2fa;">
+                    <label style="color:#2c6280;">AdSense Unit ID (optional):</label>
+                    <input type="text" id="adsenseUnit2" placeholder="ca-pub-xxxxxx/xxxxxxxx" style="width:90%; margin-top: 6px; padding: 6px; border-radius: 40px; border:1px solid #ccc; font-size:0.7rem;">
+                    <button id="applyAd2" style="margin-top:6px; background:#eef3fc; border:none; border-radius:25px; padding:4px 12px; cursor:pointer;">Apply & Load</button>
+                </div>
+            </div>
+            <div style="font-size:0.7rem; text-align:center; color:#7890aa;">* AdSense integration ready — just add your ad unit ID and click apply.</div>
+        </div>
+    </div>
+    <div class="footer">
+        <p>© 2025 Customer Helper Tool — Intelligent Q&A system | Secure & Fast | Optimized for SEO & Core Web Vitals</p>
+        <p style="margin-top:6px;">📍 Instant answers for common queries: orders, shipping, returns, tech support, payments, accounts.</p>
+    </div>
+</div>
+
+<script>
+    (function() {
+        // ================================
+        //  SMART DYNAMIC KNOWLEDGE BASE 
+        //  (rich contextual answers)
+        // ================================
+        const knowledgeBase = [
+            { keywords: ["track order", "where is my order", "order status", "shipping update"], answer: "📍 To track your order, please use the tracking link sent to your email or visit 'My Orders' section in your account. If you haven't received updates within 48 hours, contact our support team with your order number." },
+            { keywords: ["refund", "return policy", "money back", "cancel order", "refund policy"], answer: "🔄 Our refund policy allows returns within 30 days of delivery. Items must be unused. Refunds are processed within 5-7 business days after we receive the return. For cancellations, please request within 2 hours of purchase." },
+            { keywords: ["contact support", "customer service", "live agent", "help desk"], answer: "📞 You can reach our customer support via email at help@customerhelper.com or live chat between 9 AM - 8 PM EST. Also, our 24/7 bot is always here to assist you!" },
+            { keywords: ["change address", "shipping address", "update address", "modify order address"], answer: "🏠 To change your shipping address, please contact support immediately after placing the order. Once the order is shipped, address changes are not possible. Use the contact form with your order ID." },
+            { keywords: ["reset password", "forgot password", "login issue", "can't sign in"], answer: "🔐 Click 'Forgot Password' on the login page. We'll send you a password reset link to your registered email. If you don't see it, check your spam folder. For further help, contact support." },
+            { keywords: ["payment method", "payment failed", "credit card", "paypal issue"], answer: "💳 We accept Visa, Mastercard, Amex, PayPal, and Apple Pay. If payment fails, verify your card details or try alternative method. For recurring issues, contact your bank or our support team." },
+            { keywords: ["delivery time", "shipping time", "how long shipping"], answer: "🚚 Standard shipping takes 3-7 business days. Express shipping: 1-3 business days. International delivery: 7-14 days depending on customs. Tracking details will be emailed once shipped." },
+            { keywords: ["warranty", "product damage", "defective item"], answer: "🛠️ Most products come with a 1-year limited warranty. For defective items, please send photos/videos to warranty@customerhelper.com, and we will resolve it within 48 hours with a replacement or repair." },
+            { keywords: ["discount code", "coupon not working", "promo code"], answer: "🏷️ Ensure the discount code is entered exactly and hasn't expired. Some codes apply only to specific categories. If still not working, our support team can assist you with a courtesy adjustment." }
+        ];
+
+        // fallback responses for unmatched queries (smart generic)
+        const fallbackAnswers = [
+            "Thank you for your question! 🤔 Our assistant is continuously learning. Could you rephrase or provide more details? Meanwhile, check our FAQs or contact support directly for specific guidance.",
+            "I'm here to help! 😊 Your question might need deeper review. Please email support@customerhelper.com or type a more specific keyword like 'refund', 'track order', or 'reset password'.",
+            "Great question! 🙌 While I don't have an exact match in my current database, our live agents would love to assist you. Use the contact methods in the support section."
+        ];
+
+        // store Q&A history (max 8)
+        let historyItems = [];
+
+        // DOM elements
+        const questionInput = document.getElementById('questionInput');
+        const askBtn = document.getElementById('askBtn');
+        const answersHistoryDiv = document.getElementById('answersHistory');
+        const suggestionChips = document.querySelectorAll('.suggestion-chip');
+
+        // Helper: get answer based on question text
+        function getBestAnswer(questionText) {
+            if (!questionText || questionText.trim() === "") return "Please type a question so I can assist you better. 🙏";
+            const lowerQuery = questionText.toLowerCase().trim();
+            // iterate knowledgeBase to find matches
+            for (let entry of knowledgeBase) {
+                for (let kw of entry.keywords) {
+                    if (lowerQuery.includes(kw)) {
+                        return entry.answer;
+                    }
+                }
+            }
+            // additional dynamic: if contains "thank" or "hi"/"hello" simple
+            if (lowerQuery.match(/^(hi|hello|hey|greetings)/)) return "Hello! 👋 How can I assist you today? Feel free to ask about orders, refunds, technical support, and more.";
+            if (lowerQuery.includes("thank")) return "You're very welcome! 😊 If you have more questions, I'm always here to help.";
+            if (lowerQuery.includes("price") || lowerQuery.includes("cost")) return "💰 For pricing details, please visit our product catalog. Specific promotions and discounts are updated in real-time on the website.";
+            // random fallback with variety
+            const randomIndex = Math.floor(Math.random() * fallbackAnswers.length);
+            return fallbackAnswers[randomIndex];
+        }
+
+        // render conversation history
+        function renderHistory() {
+            if (!answersHistoryDiv) return;
+            if (historyItems.length === 0) {
+                answersHistoryDiv.innerHTML = `<div class="empty-state">🤖 Ask a question above — I'll provide a clear, helpful answer based on our knowledge b
